@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ou?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .left, .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+
+  .bar {
+    width: 80%;
+    height: 20px;
+    background: transparent;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: white;
+    width: 50%;
+  }
+
+  .left { background: #2b6cff; }
+  .right { background: #ff2b2b; }
+
+  .divider {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: black;
+    transform: translateX(-50%);
+  }
+
+  .center-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: black;
+    color: white;
+    padding: 20px 40px;
+    font-size: 3rem;
+    font-weight: bold;
+    border-radius: 15px;
+  }
+
+  .bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="left" onclick="escolher('left')">
+    <div id="leftText"></div>
+    <div class="bar"><div id="barLeft" class="bar-fill"></div></div>
+    <div id="percentLeft"></div>
+  </div>
+  <div class="right" onclick="escolher('right')">
+    <div id="rightText"></div>
+    <div class="bar"><div id="barRight" class="bar-fill"></div></div>
+    <div id="percentRight"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="center-box">OU</div>
+
+<div class="bottom">
+  <button onclick="novaPergunta()">Nova pergunta</button>
+</div>
+
+<script>
+const perguntas = [
+  ["Voar", "Ficar invisível"],
+  ["Ser muito rico", "Ser muito famoso"],
+  ["Nunca usar internet", "Nunca jogar jogos"],
+  ["Viver no frio", "Viver no calor"],
+  ["Comer só doce", "Comer só salgado"],
+  ["Nunca dormir", "Dormir metade da vida"],
+  ["Ser super forte", "Ser super rápido"],
+  ["Explorar o espaço", "Explorar o oceano"],
+  ["Ter um dragão", "Ter um robô"],
+  ["Viajar para o passado", "Viajar para o futuro"],
+  ["Ser invisível sempre", "Nunca poder se esconder"],
+  ["Morar na praia", "Morar na montanha"],
+  ["Nunca comer pizza", "Nunca comer chocolate"],
+  ["Ter memória perfeita", "Ter criatividade infinita"],
+  ["Ser líder", "Ser gênio"],
+  ["Nunca usar celular", "Nunca usar computador"],
+  ["Viver em cidade gigante", "Viver em vila pequena"],
+  ["Ter super força", "Ter teletransporte"],
+  ["Ser famoso mundialmente", "Ser respeitado por poucos"],
+  ["Ganhar na loteria", "Nunca precisar pagar nada"],
+  ["Nunca assistir filmes", "Nunca ouvir música"],
+  ["Ser atleta profissional", "Ser cientista famoso"],
+  ["Nunca sentir frio", "Nunca sentir calor"],
+  ["Falar com animais", "Falar todas línguas"],
+  ["Nunca dormir", "Dormir 12h por dia"],
+  ["Ser extremamente rápido", "Ser extremamente inteligente"],
+  ["Ter casa enorme", "Viajar o mundo sempre"],
+  ["Comer sempre saudável", "Comer qualquer coisa sem engordar"],
+  ["Nunca trabalhar", "Trabalhar no emprego dos sonhos"],
+  ["Ter 10 melhores amigos", "Ter 1 amigo perfeito"],
+  ["Ser invisível por 1 hora", "Parar o tempo por 1 minuto"],
+  ["Nunca usar redes sociais", "Nunca assistir vídeos"],
+  ["Ter super visão", "Ter super audição"],
+  ["Viver 200 anos", "Viver 70 anos perfeitos"],
+  ["Ser extremamente sortudo", "Ser extremamente habilidoso"],
+  ["Ganhar 1 milhão agora", "Ganhar 5 mil por mês"],
+  ["Ser muito bonito", "Ser muito inteligente"],
+  ["Nunca estudar", "Estudar para sempre"],
+  ["Ser mestre em esportes", "Ser mestre em artes"],
+  ["Ter carro de luxo", "Viajar grátis sempre"],
+  ["Nunca comer fast food", "Nunca comer doces"],
+  ["Viver sem internet", "Viver sem TV"],
+  ["Ser herói", "Ser explorador"],
+  ["Nunca errar", "Aprender muito rápido"],
+  ["Ser dono de empresa", "Ser funcionário feliz"],
+  ["Nunca ficar cansado", "Nunca sentir fome"],
+  ["Viver em mundo futurista", "Viver em mundo medieval"],
+  ["Ser famoso online", "Ser famoso na vida real"],
+  ["Nunca usar dinheiro", "Nunca pagar impostos"],
+  ["Ter férias eternas", "Trabalhar apenas 2h por dia"],
+  ["Ter inteligência artificial pessoal", "Ter robô assistente"],
+  ["Nunca sentir medo", "Nunca sentir tristeza"],
+  ["Ganhar qualquer jogo", "Nunca perder amigos"],
+  ["Ter 5 casas", "Não pagar moradia nunca"],
+  ["Nunca ficar doente", "Nunca envelhecer"],
+  ["Ser mestre em programação", "Ser mestre em design"],
+  ["Comer só salgado", "Comer só doce"],
+  ["Ter tempo infinito", "Ter dinheiro infinito"],
+  ["Nunca precisar estudar", "Nunca precisar trabalhar"],
+  ["Ter super memória", "Ter super foco"],
+  ["Ser influenciador famoso", "Ser diretor de filmes"],
+  ["Nunca usar sapatos", "Nunca usar casaco"],
+  ["Ter cidade inteligente", "Ter casa inteligente"],
+  ["Ganhar sempre", "Nunca competir"],
+  ["Ser invisível quando quiser", "Voar quando quiser"],
+  ["Ter talento musical", "Ter talento artístico"],
+  ["Nunca usar elevador", "Nunca usar escadas"],
+  ["Ser piloto", "Ser astronauta"],
+  ["Nunca usar papel", "Nunca usar plástico"],
+  ["Ter ilha privada", "Ter mansão na cidade"],
+  ["Ser famoso jovem", "Ser famoso velho"],
+  ["Nunca sentir dor", "Curar rápido"],
+  ["Ser milionário aos 20", "Ser bilionário aos 60"],
+  ["Ter emprego estável", "Ter trabalho criativo"],
+  ["Nunca usar transporte", "Nunca caminhar"],
+  ["Ter inteligência perfeita", "Ter disciplina perfeita"],
+  ["Ganhar tudo fácil", "Aprender tudo rápido"],
+  ["Ser criador de jogos", "Ser jogador profissional"],
+  ["Nunca comer arroz", "Nunca comer pão"],
+  ["Ser mestre em matemática", "Ser mestre em história"],
+  ["Ter cidade futurista", "Ter natureza preservada"],
+  ["Nunca usar fones", "Nunca usar caixas de som"],
+  ["Ser super rico mas desconhecido", "Ser famoso mas pobre"],
+  ["Nunca ter tarefas", "Nunca ter descanso"],
+  ["Ter empresa famosa", "Criar invenção histórica"],
+  ["Ser muito disciplinado", "Ser muito criativo"],
+  ["Nunca usar relógio", "Nunca usar calendário"],
+  ["Ser campeão mundial", "Ser professor lendário"],
+  ["Nunca cozinhar", "Nunca pedir comida"],
+  ["Ser explorador espacial", "Ser explorador oceânico"],
+  ["Ter videogame infinito", "Ter filmes infinitos"],
+  ["Nunca usar teclado", "Nunca usar mouse"],
+  ["Ser extremamente calmo", "Ser extremamente energético"],
+  ["Nunca ver anúncios", "Nunca ver notícias"],
+  ["Ser dono de time", "Ser jogador estrela"],
+  ["Nunca usar mochila", "Nunca usar bolsos"],
+  ["Ter inteligência coletiva", "Ter memória coletiva"],
+  ["Ser o melhor aluno", "Ser o melhor professor"],
+  ["Nunca usar elevador", "Nunca usar escada rolante"],
+  ["Ter habilidades ninja", "Ter habilidades mágicas"]
+];
+
+let porcentagemLeft = 50;
+let porcentagemRight = 50;
+let respondido = false;
+
+  document.querySelectorAll('.bar').forEach(b => b.style.background = 'transparent');
+
+function novaPergunta() {
+  const random = perguntas[Math.floor(Math.random() * perguntas.length)];
+  document.getElementById('leftText').innerText = random[0];
+  document.getElementById('rightText').innerText = random[1];
+
+  porcentagemLeft = Math.floor(Math.random() * 80) + 10;
+  porcentagemRight = 100 - porcentagemLeft;
+
+  document.getElementById('barLeft').style.width = '0%';
+  document.getElementById('barRight').style.width = '0%';
+  document.getElementById('percentLeft').innerText = '';
+  document.getElementById('percentRight').innerText = '';
+
+  respondido = false;
+}
+
+function escolher(lado) {
+  if (respondido) return;
+  respondido = true;
+  document.querySelectorAll('.bar').forEach(b => b.style.background = 'rgba(255,255,255,0.3)');
+
+  document.getElementById('barLeft').style.width = porcentagemLeft + '%';
+  document.getElementById('barRight').style.width = porcentagemRight + '%';
+  document.getElementById('percentLeft').innerText = porcentagemLeft + '%';
+  document.getElementById('percentRight').innerText = porcentagemRight + '%';
+}
+
+novaPergunta();
+</script>
+</body>
+</html>
